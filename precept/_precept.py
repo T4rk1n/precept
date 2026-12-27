@@ -1,6 +1,7 @@
 import argparse
 import asyncio
 import functools
+import inspect
 import itertools
 import logging
 import os
@@ -204,7 +205,7 @@ class Precept(metaclass=PreceptMeta):
                 ) for x in commands
             ],
             prog=self.prog_name,
-            description=getattr(self, '__doc__', ''),
+            description=inspect.cleandoc(self.__doc__ or ''),
             global_arguments=common_g_arguments + self.global_arguments,
             on_parse=self._on_parse,
             default_command=self.main,

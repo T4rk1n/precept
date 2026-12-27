@@ -122,7 +122,7 @@ class Command:
             self.command_name = self.obj_name
 
         if not self.description:
-            self.description = getattr(obj, '__doc__', '')
+            self.description = inspect.cleandoc(obj.__doc__ or '')
 
         if isinstance(obj, type):
 
