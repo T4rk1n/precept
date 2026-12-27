@@ -208,3 +208,28 @@ def test_events():
 
     for act in PreceptEvent:
         assert act in events
+
+
+def test_multiline_docstring_descriptions():
+    class DocumentedCli(Precept):
+        """Application summary.
+
+        Application details.
+            Example
+        """
+
+        @Command()
+        async def demo(self):
+            """Command summary.
+
+            Command details.
+                Example
+            """
+
+    cli = DocumentedCli()
+    assert cli.cli.parser.description == (
+        'Application summary.\n\nApplication details.\n    Example'
+    )
+    assert DocumentedCli.demo.command.description == (
+        'Command summary.\n\nCommand details.\n    Example'
+    )
